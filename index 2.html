@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> McQueen- Creación de Páginas web</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'time new roman', serif;
+      background-color: #e4e6e9;
+      color: #141313;
+    }
+
+    /* HEADER INICIAL */
+    header.hero {
+      background-image: url("imagenes/logo.jpeg");
+      height: 850px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      text-align: center;
+      color: rgb(212, 200, 200);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    header.hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    header.hero h1, 
+    header.hero p {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* MENÚ */
+    nav {
+      background-color: #001f3f;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+      gap: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    /* SECCIONES CON PORTADA */
+    .seccion-portada {
+      height: 350px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      position: relative;
+      text-align: center;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .seccion-portada::before {
+      content: "";
+      position: absolute;
+      top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    .seccion-contenido {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+    }
+
+    .seccion-contenido h2 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .seccion-contenido p {
+      font-size: 20px;
+    }
+
+    /* PROYECTOS */
+    .proyectos-container {
+      position: relative;
+      overflow: hidden;
+      height: auto;
+      padding: 40px 0;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    .proyectos-carrusel {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .proyecto-card {
+      background: #fff;
+      min-width: 300px;
+      border-radius: 12px;
+      padding: 10px;
+      border: 2px solid #0451a5;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      text-align: center;
+      transition: 0.3s;
+      color: #000;
+    }
+
+    .proyecto-card:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 15px #000;
+    }
+
+    .proyecto-card video {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .flecha {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #003366;
+      color: white;
+      border: none;
+      font-size: 25px;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .flecha:hover { background: #0055aa; }
+    .izquierda { left: -10px; }
+    .derecha { right: -10px; }
+
+    /* INTEGRANTES */
+    .integrantes-container {
+      background: #f4f4f4;
+      padding: 40px 0;
+      color: #333;
+    }
+
+    .integrantes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      transition: 0.3s;
+      border: 2px solid #044a96;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px black;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* FORMULARIO CONTACTO */
+    .contact-form {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      border: 2px solid #003366;
+      box-shadow: 0 0 10px #777;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #777;
+      font-size: 16px;
+    }
+
+    .contact-form button {
+      margin-top: 15px;
+      background-color: #004a99;
+      color: white;
+      padding: 12px 18px;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      border-radius: 8px;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background-color: #0077dd;
+    }
+
+    footer {
+      background-color: #001f3f;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER ORIGINAL -->
+<header class="hero">
+<h1></h1>
+
+</header>
+
+
+  <!-- MENÚ -->
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#bienvenida">Bienvenida</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#vision">Visión</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#mision">Misión</a>
+    <a href="#integrantes">Equipo</a>
+
+    <!-- NUEVO: BOTÓN PARA REDES -->
+    <a href="#redes">Redes</a>
+
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!-- SECCIONES CON PORTADAS -->
+
+  <section id="bienvenida" class="seccion-portada" style="background-image:url('imagenes/bienvenida.jpg');">
+    <div class="seccion-contenido">
+      <h2>Bienvenido a McQueen</h2>
+      <p>desarrollador de pagina web y aplicaciones</p>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="seccion-portada" style="background-image:url('imagenes/ubicacion.jpg');">
+    <div class="seccion-contenido">
+      <h2>Ubicación</h2>
+      <p>Haz clic en la imagen para abrir Google Maps</p>
+      <a href="https://maps.app.goo.gl/tFWkuTqcbsDRapyHA" target="_blank">
+      </a>
+    </div>
+  </section>
+
+  <section id="vision" class="seccion-portada" style="background-image:url('imagenes/portada_vision.jpg');">
+    <div class="seccion-contenido">
+      <h2>Visión</h2>
+      <p>Ser líderes en soluciones digitales innovadoras</p>
+    </div>
+  </section>
+
+  <section id="proyectos" style="height:auto; padding:40px; background-image:url('imagenes/portada_proyectos.jpg');">
+    <div class="seccion-contenido">
+      <h2>Proyectos Realizados</h2>
+      <p>Estos son algunos de los trabajos desarrollados por McQueen</p>
+      <div class="proyectos-container">
+        <button class="flecha izquierda" onclick="mover(-1)">❮</button>
+        <button class="flecha derecha" onclick="mover(1)">❯</button>
+        <div class="proyectos-carrusel" id="carrusel">
+          <a href="pagina1.html" class="proyecto-card">
+            <video src="videos/proyecto1.mp4" controls></video>
+            <p><b>Proyecto 1: Sistema Web</b></p>
+          </a>
+          <a href="pagina2.html" class="proyecto-card">
+            <video src="videos/proyecto2.mp4" controls></video>
+            <p><b>Proyecto 2: Aplicación Móvil</b></p>
+          </a>
+          <a href="pagina3.html" class="proyecto-card">
+            <video src="videos/proyecto3.mp4" controls></video>
+            <p><b>Proyecto 3: Dashboard Profesional</b></p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let deslizar = 0;
+    function mover(dir) {
+      const carrusel = document.getElementById("carrusel");
+      const tamaño = 320; 
+      deslizar += dir;
+      if (deslizar < 0) deslizar = 0;
+      if (deslizar > 2) deslizar = 2;
+      carrusel.style.transform = `translateX(${-deslizar * tamaño}px)`;
+    }
+    setInterval(() => { mover(1); if(deslizar>=2) deslizar=-1; }, 4000);
+  </script>
+
+  <section id="mision" class="seccion-portada" style="background-image:url('imagenes/portada_mision.jpg');">
+    <div class="seccion-contenido">
+      <h2>Misión</h2>
+      <p>Ofrecer servicios digitales profesionales adaptados a cada cliente</p>
+    </div>
+  </section>
+
+  <section id="integrantes" style="height:auto; padding:40px; background-image:url('imagenes/portada_equipo.jpg');">
+    <div class="seccion-contenido">
+      <h2>Equipo McQueen</h2>
+      <div class="integrantes">
+        <div class="card"><img src="imagenes/jhonatan.jpeg" alt="Jhonatan"><p><b>Jhonatan Perez</b></p></div>
+        <div class="card"><img src="imagenes/ronal.jpeg" alt="Ronal"><p><b>Ronal Flores</b></p></div>
+        <div class="card"><img src="imagenes/dylan.jpeg" alt="Dylan"><p><b>Dylan Turpo</b></p></div>
+        <div class="card"><img src="imagenes/wilson.jpeg" alt="Wilson"><p><b>Wilson Otoya</b></p></div>
+        <div class="card"><img src="imagenes/benjamin.jpeg" alt="Benjamin"><p><b>Benjamin Huanca</b></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔵 NUEVO: SECCIÓN REDES SOCIALES -->
+  <section id="redes" style="height:auto; padding:40px; background-image:url('imagenes/portada_redes.jpg');">
+    <div class="seccion-contenido">
+      <h2>Redes Sociales</h2>
+      <p>Síguenos en nuestras plataformas oficiales</p>
+
+      <div class="integrantes">
+
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@TUTIKTOK" target="_blank" class="card">
+          <img src="imagenes/tiktok.jpg" alt="TikTok">
+          <p><b>TikTok</b></p>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/TUFACEBOOK" target="_blank" class="card">
+          <img src="imagenes/facebook.jpg" alt="Facebook">
+          <p><b>Facebook</b></p>
+        </a>
+
+        <!-- YouTube -->
+        <a href="https://www.youtube.com/@TUYOUTUBE" target="_blank" class="card">
+          <img src="imagenes/youtube.jpg" alt="YouTube">
+          <p><b>YouTube</b></p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="height:auto; padding:40px; background-image:url('imagenes/portada_contacto.jpg');">
+    <div class="seccion-contenido">
+      <h2>Contacto</h2>
+      <form action="https://formspree.io/f/xyzapgbn" method="POST" class="contact-form">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required placeholder="Ingresa tu nombre">
+        <label>Correo Electrónico:</label>
+        <input type="email" name="correo" required placeholder="Ingresa tu correo">
+        <label>Celular:</label>
+        <input type="tel" name="celular" required placeholder="Ej: 76543210">
+        <label>Mensaje:</label>
+        <textarea name="mensaje" rows="5" required placeholder="Escribe tu mensaje"></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 McQueen - Creación de páginas web y aplicaciones</p>
+  </footer>
+
+</body>
+</html>
